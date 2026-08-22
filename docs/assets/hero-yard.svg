@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 760" role="img" aria-labelledby="title desc">
+  <title id="title">Heavy machinery yard illustration</title>
+  <desc id="desc">Stylized industrial lot with excavator and cranes.</desc>
+  <defs>
+    <linearGradient id="night" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#2b3641" />
+      <stop offset="100%" stop-color="#131a21" />
+    </linearGradient>
+    <linearGradient id="ground" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#303a44" />
+      <stop offset="100%" stop-color="#1f2730" />
+    </linearGradient>
+  </defs>
+  <rect width="1280" height="760" fill="url(#night)" />
+  <rect y="500" width="1280" height="260" fill="url(#ground)" />
+  <rect y="560" width="1280" height="6" fill="#f3b313" opacity="0.5" />
+  <g opacity="0.9">
+    <rect x="120" y="300" width="220" height="140" rx="10" fill="#24303b" stroke="#f3b313" stroke-width="4" />
+    <rect x="170" y="250" width="110" height="80" rx="8" fill="#f3b313" />
+    <circle cx="170" cy="462" r="34" fill="#10151a" stroke="#4c5865" stroke-width="8" />
+    <circle cx="300" cy="462" r="34" fill="#10151a" stroke="#4c5865" stroke-width="8" />
+    <rect x="316" y="275" width="170" height="24" rx="6" fill="#f3b313" />
+    <rect x="470" y="260" width="28" height="170" rx="8" fill="#3a4654" />
+    <path d="M488 260 L565 210 L586 229 L506 283 Z" fill="#f3b313" />
+  </g>
+  <g opacity="0.75">
+    <rect x="740" y="180" width="26" height="340" fill="#384453" />
+    <rect x="890" y="220" width="24" height="300" fill="#384453" />
+    <rect x="710" y="170" width="260" height="20" fill="#f3b313" />
+    <line x1="840" y1="190" x2="840" y2="370" stroke="#f3b313" stroke-width="8" />
+    <rect x="820" y="370" width="40" height="20" fill="#f3b313" />
+  </g>
+  <g opacity="0.14" fill="#fff">
+    <circle cx="160" cy="120" r="3" />
+    <circle cx="290" cy="90" r="2" />
+    <circle cx="420" cy="140" r="2" />
+    <circle cx="970" cy="120" r="3" />
+    <circle cx="1140" cy="86" r="2" />
+  </g>
+</svg>

@@ -1,0 +1,48 @@
+{
+  "site": {
+    "name": "Ironclad Machinery Co.",
+    "tagline": "Premium heavy equipment ready for hard jobs.",
+    "base_path": "/machinery-site-template",
+    "description": "Industrial-grade heavy machinery inventory with transparent specs, inspection-ready detail pages, and direct enquiry workflows.",
+    "primary_email": "sales@ironclad-machinery.example",
+    "phone": "+1 (713) 555-0148",
+    "address": "2740 Foundry Beltway, Houston, TX 77021",
+    "hours": "Mon-Fri 07:00-18:00 CST"
+  },
+  "hero": {
+    "headline": "Built to move earth, steel, and schedules.",
+    "subheadline": "From late-model excavators to high-capacity cranes, our fleet is curated for uptime, safety, and measurable output."
+  },
+  "trust_badges": [
+    {
+      "title": "200-Point Inspection",
+      "description": "Every machine receives documented mechanical, structural, and hydraulic checks before listing."
+    },
+    {
+      "title": "Export & Logistics Ready",
+      "description": "Containerized paperwork and freight coordination support across North America and global ports."
+    },
+    {
+      "title": "24-Hour Response SLA",
+      "description": "Sales engineering team replies to all enquiries within one business day with detailed next steps."
+    }
+  ],
+  "faqs": [
+    {
+      "question": "Can I reserve a unit pending financing approval?",
+      "answer": "Yes. We can place a short hold once buyer information is verified and financing intent is documented."
+    },
+    {
+      "question": "Do listings include service history?",
+      "answer": "Each detail page includes serial, hours, condition notes, and available maintenance records for due diligence."
+    },
+    {
+      "question": "Can machines be inspected on video?",
+      "answer": "Absolutely. We offer live walkarounds, cold starts, and operation demos through scheduled video sessions."
+    },
+    {
+      "question": "How is shipping handled?",
+      "answer": "Our logistics team can quote transport, permits, and delivery timing based on destination and machine dimensions."
+    }
+  ]
+}

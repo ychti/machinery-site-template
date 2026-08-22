@@ -1,0 +1,234 @@
+{
+  "categories": [
+    {
+      "slug": "excavators",
+      "name": "Excavators",
+      "summary": "Tracked excavation platforms for civil, quarry, and utility projects."
+    },
+    {
+      "slug": "wheel-loaders",
+      "name": "Wheel Loaders",
+      "summary": "High-production loaders optimized for aggregate and material handling."
+    },
+    {
+      "slug": "cranes",
+      "name": "Cranes",
+      "summary": "Mobile lifting systems with verified load chart documentation."
+    },
+    {
+      "slug": "dozers",
+      "name": "Dozers",
+      "summary": "Rugged crawler dozers for grading, push loading, and site preparation."
+    }
+  ],
+  "listings": [
+    {
+      "id": "IC-EX-2104",
+      "slug": "volterra-vx320lc-2021",
+      "title": "Volterra VX320LC Crawler Excavator",
+      "manufacturer": "Volterra",
+      "model": "VX320LC",
+      "category": "excavators",
+      "year": 2021,
+      "hours": 2845,
+      "price_usd": 238000,
+      "power_hp": 246,
+      "operating_weight_kg": 33700,
+      "serial": "VTX320LCM21A0447",
+      "engine": "6.7L turbo diesel Tier 4 Final",
+      "location": "Houston, TX",
+      "condition": "Excellent",
+      "availability": "In yard now",
+      "date_added": "2026-07-30",
+      "description": "Late-model production excavator with smooth hydraulics, quick coupler package, and full telematics logs.",
+      "highlights": [
+        "Hydraulic quick coupler with 3 bucket set",
+        "Rear and side camera package",
+        "Undercarriage at 78% remaining",
+        "Dealer serviced every 500 hours"
+      ]
+    },
+    {
+      "id": "IC-EX-1912",
+      "slug": "stratos-sx245n-2019",
+      "title": "Stratos SX245N Excavator",
+      "manufacturer": "Stratos",
+      "model": "SX245N",
+      "category": "excavators",
+      "year": 2019,
+      "hours": 5120,
+      "price_usd": 167500,
+      "power_hp": 188,
+      "operating_weight_kg": 25550,
+      "serial": "STS245N19D1291",
+      "engine": "5.2L turbo diesel",
+      "location": "Baton Rouge, LA",
+      "condition": "Very Good",
+      "availability": "Ready in 5 days",
+      "date_added": "2026-07-10",
+      "description": "Balanced mid-size excavator with reliable cycle times and strong boom integrity for utility and drainage work.",
+      "highlights": [
+        "Auxiliary hydraulics plumbed to stick",
+        "New track pads installed in 2026",
+        "A/C system reconditioned",
+        "No active fault codes"
+      ]
+    },
+    {
+      "id": "IC-WL-2207",
+      "slug": "granitek-gw580-2022",
+      "title": "Granitek GW580 Wheel Loader",
+      "manufacturer": "Granitek",
+      "model": "GW580",
+      "category": "wheel-loaders",
+      "year": 2022,
+      "hours": 1760,
+      "price_usd": 312000,
+      "power_hp": 310,
+      "operating_weight_kg": 28400,
+      "serial": "GTK58022H7784",
+      "engine": "9.0L turbo diesel Tier 4 Final",
+      "location": "Dallas, TX",
+      "condition": "Excellent",
+      "availability": "In yard now",
+      "date_added": "2026-08-08",
+      "description": "Premium aggregate loader with scale-ready payload controls and smooth Z-bar linkage performance.",
+      "highlights": [
+        "5.2 m3 general purpose bucket",
+        "Ride control and auto-dig assist",
+        "Reversing fan package",
+        "Machine control display software updated"
+      ]
+    },
+    {
+      "id": "IC-WL-1809",
+      "slug": "northforge-nl430-2018",
+      "title": "Northforge NL430 Wheel Loader",
+      "manufacturer": "Northforge",
+      "model": "NL430",
+      "category": "wheel-loaders",
+      "year": 2018,
+      "hours": 6890,
+      "price_usd": 129900,
+      "power_hp": 228,
+      "operating_weight_kg": 19850,
+      "serial": "NFG43018C0914",
+      "engine": "7.2L diesel",
+      "location": "Tulsa, OK",
+      "condition": "Good",
+      "availability": "In yard now",
+      "date_added": "2026-06-25",
+      "description": "Cost-effective loader for quarries and concrete plants with strong driveline behavior and clean articulation joint wear.",
+      "highlights": [
+        "Recent transmission service",
+        "Tires at average 65% life",
+        "Heated cab and rear camera",
+        "Auxiliary hydraulic line kit"
+      ]
+    },
+    {
+      "id": "IC-CR-2002",
+      "slug": "atlaslift-at60-2020",
+      "title": "AtlasLift AT60 Rough Terrain Crane",
+      "manufacturer": "AtlasLift",
+      "model": "AT60",
+      "category": "cranes",
+      "year": 2020,
+      "hours": 3490,
+      "price_usd": 419000,
+      "power_hp": 260,
+      "operating_weight_kg": 40200,
+      "serial": "ATLAT6020F2202",
+      "engine": "8.3L diesel with ECO idle",
+      "location": "Phoenix, AZ",
+      "condition": "Excellent",
+      "availability": "Ready in 3 days",
+      "date_added": "2026-08-03",
+      "description": "60-ton rough terrain crane with full load chart docs and recently certified lifting accessories.",
+      "highlights": [
+        "Certified hook blocks and rigging",
+        "Main boom reeved and inspected",
+        "Four steering modes operational",
+        "Annual crane inspection completed 2026"
+      ]
+    },
+    {
+      "id": "IC-CR-1711",
+      "slug": "towermax-tm45-2017",
+      "title": "TowerMax TM45 All Terrain Crane",
+      "manufacturer": "TowerMax",
+      "model": "TM45",
+      "category": "cranes",
+      "year": 2017,
+      "hours": 7425,
+      "price_usd": 265000,
+      "power_hp": 238,
+      "operating_weight_kg": 35600,
+      "serial": "TMX45AT17J1156",
+      "engine": "7.8L diesel dual-mode",
+      "location": "Savannah, GA",
+      "condition": "Very Good",
+      "availability": "In yard now",
+      "date_added": "2026-05-19",
+      "description": "Road-capable all terrain crane with reliable extension controls and documented service intervals.",
+      "highlights": [
+        "Recent outrigger cylinder reseal",
+        "Load moment indicator recalibrated",
+        "Road lighting harness updated",
+        "Secondary winch line included"
+      ]
+    },
+    {
+      "id": "IC-DZ-2101",
+      "slug": "bedrock-bd8r-2021",
+      "title": "Bedrock BD8R Crawler Dozer",
+      "manufacturer": "Bedrock",
+      "model": "BD8R",
+      "category": "dozers",
+      "year": 2021,
+      "hours": 2235,
+      "price_usd": 287500,
+      "power_hp": 271,
+      "operating_weight_kg": 37600,
+      "serial": "BDR8R21K3021",
+      "engine": "8.8L diesel Tier 4 Final",
+      "location": "San Antonio, TX",
+      "condition": "Excellent",
+      "availability": "In yard now",
+      "date_added": "2026-08-12",
+      "description": "High-drive production dozer with low-slip undercarriage and integrated grade-ready control architecture.",
+      "highlights": [
+        "PAT blade with updated edge package",
+        "Rear ripper installed",
+        "Cab pressurization tested",
+        "Telematics with fuel burn analytics"
+      ]
+    },
+    {
+      "id": "IC-DZ-1606",
+      "slug": "ironpeak-ip6l-2016",
+      "title": "IronPeak IP6L Dozer",
+      "manufacturer": "IronPeak",
+      "model": "IP6L",
+      "category": "dozers",
+      "year": 2016,
+      "hours": 8610,
+      "price_usd": 114000,
+      "power_hp": 165,
+      "operating_weight_kg": 19600,
+      "serial": "IPK6L16M0603",
+      "engine": "6.1L diesel",
+      "location": "Mobile, AL",
+      "condition": "Good",
+      "availability": "In yard now",
+      "date_added": "2026-04-28",
+      "description": "Reliable mid-size dozer suitable for pipeline, land clearing, and utility-grade earthmoving at a lower entry cost.",
+      "highlights": [
+        "Steering clutch service at 8200h",
+        "Final drives checked and resealed",
+        "Blade pins and bushings replaced",
+        "Fresh operator seat and harness"
+      ]
+    }
+  ]
+}
