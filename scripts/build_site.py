@@ -54,12 +54,12 @@ def copy_shared_assets() -> None:
 
 def placeholder_palette(category: str) -> tuple[str, str]:
     table = {
-        "excavators": ("#f3b313", "#44515e"),
-        "wheel-loaders": ("#ffbf2b", "#4a5765"),
-        "cranes": ("#ffc63f", "#3f4b58"),
-        "dozers": ("#e9aa09", "#506071"),
+        "excavators": ("#f4b321", "#6f879f"),
+        "wheel-loaders": ("#ffbf2b", "#7289a1"),
+        "cranes": ("#ffc63f", "#6a8198"),
+        "dozers": ("#e9aa09", "#7a92a8"),
     }
-    return table.get(category, ("#f3b313", "#44515e"))
+    return table.get(category, ("#f4b321", "#6f879f"))
 
 
 def machine_svg(listing: dict[str, Any], index: int) -> str:
@@ -70,24 +70,24 @@ def machine_svg(listing: dict[str, Any], index: int) -> str:
     return f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 760" role="img" aria-label="{title} placeholder image">
   <defs>
     <linearGradient id="bg-{index}" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0%" stop-color="#2a333d"/>
-      <stop offset="100%" stop-color="#171d24"/>
+      <stop offset="0%" stop-color="#dceafb"/>
+      <stop offset="100%" stop-color="#f4f9ff"/>
     </linearGradient>
   </defs>
   <rect width="1280" height="760" fill="url(#bg-{index})"/>
-  <rect y="510" width="1280" height="250" fill="#27313a"/>
+  <rect y="510" width="1280" height="250" fill="#d2deea"/>
   <rect y="565" width="1280" height="8" fill="{accent}" opacity="0.6"/>
   <g transform="translate({scene_shift},0)">
     <rect x="240" y="330" width="510" height="150" rx="14" fill="{steel}" stroke="{accent}" stroke-width="6"/>
     <rect x="365" y="248" width="150" height="96" rx="10" fill="{accent}"/>
     <rect x="510" y="282" width="215" height="24" rx="8" fill="{accent}"/>
-    <rect x="707" y="262" width="36" height="190" rx="10" fill="#566678"/>
+    <rect x="707" y="262" width="36" height="190" rx="10" fill="#8096ab"/>
     <path d="M726 262 L840 210 L865 238 L742 290 Z" fill="{accent}"/>
-    <circle cx="340" cy="497" r="48" fill="#11171d" stroke="#526070" stroke-width="12"/>
-    <circle cx="635" cy="497" r="48" fill="#11171d" stroke="#526070" stroke-width="12"/>
+    <circle cx="340" cy="497" r="48" fill="#415568" stroke="#849eb6" stroke-width="12"/>
+    <circle cx="635" cy="497" r="48" fill="#415568" stroke="#849eb6" stroke-width="12"/>
   </g>
-  <text x="80" y="120" fill="#ecf2f8" font-size="48" font-family="Inter,Segoe UI,sans-serif" font-weight="700">{title}</text>
-  <text x="80" y="172" fill="#a9b4c0" font-size="30" font-family="Inter,Segoe UI,sans-serif">{subtitle}</text>
+  <text x="80" y="120" fill="#1d3f62" font-size="48" font-family="Inter,Segoe UI,sans-serif" font-weight="700">{title}</text>
+  <text x="80" y="172" fill="#4f6881" font-size="30" font-family="Inter,Segoe UI,sans-serif">{subtitle}</text>
 </svg>
 """
 
@@ -132,13 +132,14 @@ def render_layout(
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>{title_text}</title>
   <meta name="description" content="{escape(site['description'])}" />
-  <meta name="theme-color" content="#11161b" />
+  <meta name="theme-color" content="#f3f6fa" />
   <link rel="stylesheet" href="{escape(page_url(base_path, 'assets/styles.css'))}" />
 </head>
 <body>
   <div class="utility-bar">
     <div class="container utility-inner">
       <div class="utility-list">
+        <span>Verified listings with document-ready handover</span>
         <span>Direct line: {phone}</span>
         <span>{hours}</span>
         <span>{location}</span>
@@ -149,8 +150,7 @@ def render_layout(
   <header class="site-header">
     <div class="container header-inner">
       <a class="brand" href="{escape(page_url(base_path, 'index.html'))}">
-        <img src="{escape(page_url(base_path, 'assets/logo.svg'))}" alt="{site_name} logo" />
-        <span>{site_name}</span><small>{escape(site['tagline'])}</small>
+        <span class="brand-title"><img src="{escape(page_url(base_path, 'assets/logo.svg'))}" alt="{site_name} logo" /><span>{site_name}</span></span><small>{escape(site['tagline'])}</small>
       </a>
       <nav class="main-nav" aria-label="Primary">
         {nav_link(base_path, 'index.html', 'Home', 'home', current_nav)}
@@ -217,6 +217,7 @@ def render_home(
     testimonials: list[dict[str, Any]],
     badges: list[dict[str, Any]],
     reputation_stats: list[dict[str, Any]],
+    confidence_steps: list[dict[str, Any]],
     assurance_points: list[dict[str, Any]],
     faqs: list[dict[str, Any]],
     listing_images: dict[str, list[str]],
@@ -247,6 +248,10 @@ def render_home(
         f"""<article class="signal-card"><h3>{escape(item['title'])}</h3><p>{escape(item['description'])}</p></article>"""
         for item in assurance_points
     )
+    confidence_steps_html = "".join(
+        f"""<article class="process-step"><span class="step-index">{idx + 1}</span><h3>{escape(item['title'])}</h3><p>{escape(item['description'])}</p></article>"""
+        for idx, item in enumerate(confidence_steps)
+    )
     faqs_html = "".join(
         f"""<article class="faq-item"><h3>{escape(item['question'])}</h3><p>{escape(item['answer'])}</p></article>"""
         for item in faqs
@@ -263,9 +268,9 @@ def render_home(
           <h1>{escape(hero['headline'])}</h1>
           <p>{escape(hero['subheadline'])}</p>
           <div class="hero-points">
-            <span>Independent valuation support</span>
-            <span>Inspection evidence before commitment</span>
-            <span>Structured contracts and logistics</span>
+            <span>Document-first listing standards</span>
+            <span>Serial and ownership verification</span>
+            <span>Commercial terms built for low-risk procurement</span>
           </div>
           <div class="button-row">
             <a class="btn btn-primary" href="#inventory">Browse inventory</a>
@@ -326,8 +331,16 @@ def render_home(
 
     <section class="section">
       <div class="container">
-        <h2>Why contractors buy from us</h2>
+        <h2>Why procurement teams trust us</h2>
         <div class="badge-grid">{badges_html}</div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <h2>How we reduce transaction risk</h2>
+        <p class="section-intro">Our handover model is intentionally structured so every stage is verifiable and documented.</p>
+        <div class="process-grid">{confidence_steps_html}</div>
       </div>
     </section>
 
@@ -372,13 +385,13 @@ def render_about(site: dict[str, Any], base_path: str) -> str:
           <h2>Industrial sourcing, handled by operators</h2>
           <p>Our team combines equipment valuation, jobsite operations, and transport planning so buyers can make decisions quickly with complete technical context.</p>
           <p>Every listing includes serial information, current hours, operating weight, power details, and condition notes that can be validated during remote or in-person inspection.</p>
-          <p>Whether you are scaling a fleet or replacing a critical machine, we prioritize transparency, uptime, and responsive post-sale coordination.</p>
+          <p>Whether you are scaling a fleet or replacing a critical machine, we focus on clarity over hype: verifiable data, responsive communication, and predictable delivery support.</p>
         </div>
         <aside class="content-card">
           <h2>Our transaction standards</h2>
           <ul class="check-list">
             <li>Serial and ownership verification before listing</li>
-            <li>Technical walkaround video available on request</li>
+            <li>Third-party inspection coordination available</li>
             <li>Pre-shipment condition confirmation workflow</li>
             <li>Export and logistics documentation support</li>
           </ul>
@@ -412,6 +425,7 @@ def render_contact(site: dict[str, Any], base_path: str) -> str:
             <li>Sales engineer response in under 24 hours</li>
             <li>Specification and availability confirmation</li>
             <li>Inspection options and commercial proposal</li>
+            <li>Documented next-step timeline with accountability owner</li>
           </ul>
         </article>
         <article class="content-card">
@@ -621,6 +635,7 @@ def main() -> None:
     hero = site_data["hero"]
     badges = site_data["trust_badges"]
     reputation_stats = site_data.get("reputation_stats", [])
+    confidence_steps = site_data.get("confidence_steps", [])
     assurance_points = site_data.get("assurance_points", [])
     faqs = site_data["faqs"]
     categories = inventory_data["categories"]
@@ -651,6 +666,7 @@ def main() -> None:
             testimonials=testimonials,
             badges=badges,
             reputation_stats=reputation_stats,
+            confidence_steps=confidence_steps,
             assurance_points=assurance_points,
             faqs=faqs,
             listing_images=listing_images,

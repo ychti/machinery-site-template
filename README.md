@@ -43,6 +43,7 @@ Global site metadata and section content:
 - base path (`site.base_path`) for GitHub Pages project sites
 - hero copy
 - credibility metrics (`reputation_stats`)
+- confidence workflow steps (`confidence_steps`)
 - transaction assurance points (`assurance_points`)
 - trust badges
 - FAQs

@@ -1,34 +1,52 @@
 {
   "site": {
     "name": "Ironclad Machinery Co.",
-    "tagline": "Premium heavy equipment ready for hard jobs.",
+    "tagline": "Transparent machinery sourcing for serious contractors.",
     "base_path": "/machinery-site-template",
-    "description": "Industrial-grade heavy machinery inventory with transparent specs, inspection-ready detail pages, and direct enquiry workflows.",
+    "description": "Industrial-grade heavy machinery marketplace focused on verifiable specs, clear documentation, and low-risk transactions.",
     "primary_email": "sales@ironclad-machinery.example",
     "phone": "+1 (713) 555-0148",
     "address": "2740 Foundry Beltway, Houston, TX 77021",
     "hours": "Mon-Fri 07:00-18:00 CST"
   },
   "hero": {
-    "headline": "Built to move earth, steel, and schedules.",
-    "subheadline": "From late-model excavators to high-capacity cranes, our fleet is curated for uptime, safety, and measurable output."
+    "headline": "Buy heavy equipment with confidence, not guesswork.",
+    "subheadline": "Every listing is built around documented condition, serial verification, and practical support from first enquiry to final delivery."
   },
   "reputation_stats": [
     {
       "value": "18+",
-      "label": "Years in heavy equipment brokerage"
+      "label": "Years serving contractors and fleet teams"
     },
     {
       "value": "1,250",
-      "label": "Machines delivered globally"
+      "label": "Machines sold with documented handover"
     },
     {
       "value": "94%",
-      "label": "Repeat buyer rate"
+      "label": "Repeat and referral purchase volume"
     },
     {
       "value": "24h",
-      "label": "Guaranteed sales response SLA"
+      "label": "Response time for qualified enquiries"
+    }
+  ],
+  "confidence_steps": [
+    {
+      "title": "Requirement briefing",
+      "description": "We align on machine class, budget, delivery location, and timeline before recommending units."
+    },
+    {
+      "title": "Evidence review",
+      "description": "You receive photos, operating hours, serial details, and condition notes to validate fit."
+    },
+    {
+      "title": "Commercial confirmation",
+      "description": "Clear pricing, purchase terms, and optional escrow routing are prepared for sign-off."
+    },
+    {
+      "title": "Delivery handover",
+      "description": "Logistics and final documentation are coordinated through to yard pickup or site delivery."
     }
   ],
   "assurance_points": [
@@ -51,12 +69,12 @@
       "description": "Every machine receives documented mechanical, structural, and hydraulic checks before listing."
     },
     {
-      "title": "Export & Logistics Ready",
-      "description": "Containerized paperwork and freight coordination support across North America and global ports."
+      "title": "Independent Inspection Friendly",
+      "description": "Buyers may nominate third-party inspectors, and we provide the access and records needed for verification."
     },
     {
-      "title": "24-Hour Response SLA",
-      "description": "Sales engineering team replies to all enquiries within one business day with detailed next steps."
+      "title": "Clear Commercial Documentation",
+      "description": "Quotes, terms, serial records, and logistics details are prepared in writing before payment commitments."
     }
   ],
   "faqs": [
