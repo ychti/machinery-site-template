@@ -122,6 +122,9 @@ def render_layout(
     site_name = escape(site["name"])
     title_text = escape(f"{page_title} | {site['name']}")
     year = datetime.now(timezone.utc).year
+    phone = escape(site["phone"])
+    hours = escape(site["hours"])
+    location = escape(site["address"])
     return f"""<!DOCTYPE html>
 <html lang="en">
 <head>
@@ -129,20 +132,32 @@ def render_layout(
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>{title_text}</title>
   <meta name="description" content="{escape(site['description'])}" />
+  <meta name="theme-color" content="#11161b" />
   <link rel="stylesheet" href="{escape(page_url(base_path, 'assets/styles.css'))}" />
 </head>
 <body>
+  <div class="utility-bar">
+    <div class="container utility-inner">
+      <div class="utility-list">
+        <span>Direct line: {phone}</span>
+        <span>{hours}</span>
+        <span>{location}</span>
+      </div>
+      <a class="utility-link" href="{escape(page_url(base_path, 'contact.html'))}">Request a sourcing call</a>
+    </div>
+  </div>
   <header class="site-header">
     <div class="container header-inner">
       <a class="brand" href="{escape(page_url(base_path, 'index.html'))}">
         <img src="{escape(page_url(base_path, 'assets/logo.svg'))}" alt="{site_name} logo" />
-        <span>{site_name}</span>
+        <span>{site_name}</span><small>{escape(site['tagline'])}</small>
       </a>
       <nav class="main-nav" aria-label="Primary">
         {nav_link(base_path, 'index.html', 'Home', 'home', current_nav)}
         {nav_link(base_path, 'about.html', 'About', 'about', current_nav)}
         {nav_link(base_path, 'contact.html', 'Contact', 'contact', current_nav)}
       </nav>
+      <a class="btn btn-accent" href="{escape(page_url(base_path, 'contact.html'))}">Get a quote</a>
     </div>
   </header>
   {body}
@@ -174,11 +189,12 @@ def listing_card(base_path: str, listing: dict[str, Any], image_filename: str) -
     image_href = page_url(base_path, f"assets/images/{image_filename}")
     category_label = escape(listing["category"].replace("-", " ").title())
     return f"""<article class="listing-card" data-listing-card data-title="{escape(title.lower())}" data-search="{escape(search_blob)}" data-category="{escape(listing['category'])}" data-price="{listing['price_usd']}" data-hours="{listing['hours']}" data-date="{escape(listing['date_added'])}">
-  <a href="{escape(listing_href)}">
+  <a class="listing-media" href="{escape(listing_href)}">
     <img src="{escape(image_href)}" alt="{title} in yard" loading="lazy" />
+    <span class="inspection-tag">Inspection Ready</span>
   </a>
   <div class="listing-card-body">
-    <div class="meta-row"><span class="pill">{category_label}</span><span class="pill">{listing['year']}</span></div>
+    <div class="meta-row"><span class="pill">{category_label}</span><span class="pill">{listing['year']}</span><span class="pill">Serial Verified</span></div>
     <h3><a href="{escape(listing_href)}">{title}</a></h3>
     <p>{escape(listing['location'])}</p>
     <div class="meta-row">
@@ -200,6 +216,8 @@ def render_home(
     listings: list[dict[str, Any]],
     testimonials: list[dict[str, Any]],
     badges: list[dict[str, Any]],
+    reputation_stats: list[dict[str, Any]],
+    assurance_points: list[dict[str, Any]],
     faqs: list[dict[str, Any]],
     listing_images: dict[str, list[str]],
 ) -> str:
@@ -221,6 +239,14 @@ def render_home(
         f"""<article class="badge panel"><h3>{escape(item['title'])}</h3><p>{escape(item['description'])}</p></article>"""
         for item in badges
     )
+    stats_html = "".join(
+        f"""<article class="kpi-card"><strong>{escape(item['value'])}</strong><span>{escape(item['label'])}</span></article>"""
+        for item in reputation_stats
+    )
+    assurance_html = "".join(
+        f"""<article class="signal-card"><h3>{escape(item['title'])}</h3><p>{escape(item['description'])}</p></article>"""
+        for item in assurance_points
+    )
     faqs_html = "".join(
         f"""<article class="faq-item"><h3>{escape(item['question'])}</h3><p>{escape(item['answer'])}</p></article>"""
         for item in faqs
@@ -233,8 +259,14 @@ def render_home(
     <section class="hero">
       <div class="container hero-grid">
         <div class="hero-copy">
+          <p class="eyebrow">{escape(site['tagline'])}</p>
           <h1>{escape(hero['headline'])}</h1>
           <p>{escape(hero['subheadline'])}</p>
+          <div class="hero-points">
+            <span>Independent valuation support</span>
+            <span>Inspection evidence before commitment</span>
+            <span>Structured contracts and logistics</span>
+          </div>
           <div class="button-row">
             <a class="btn btn-primary" href="#inventory">Browse inventory</a>
             <a class="btn btn-secondary" href="{escape(page_url(base_path, 'contact.html'))}">Talk to sales</a>
@@ -243,6 +275,12 @@ def render_home(
         <div class="hero-visual panel">
           <img src="{escape(page_url(base_path, 'assets/hero-yard.svg'))}" alt="Industrial machinery yard illustration" />
         </div>
+      </div>
+    </section>
+
+    <section class="section section-tight">
+      <div class="container">
+        <div class="kpi-grid">{stats_html}</div>
       </div>
     </section>
 
@@ -295,6 +333,14 @@ def render_home(
 
     <section class="section">
       <div class="container">
+        <h2>Transaction Assurance</h2>
+        <p class="section-intro">Every purchase cycle is structured around documentation, inspections, and commercial clarity.</p>
+        <div class="signal-grid">{assurance_html}</div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
         <h2>Field Testimonials</h2>
         <div class="testimonial-grid">{testimonials_html}</div>
       </div>
@@ -321,13 +367,22 @@ def render_about(site: dict[str, Any], base_path: str) -> str:
       </div>
     </section>
     <section class="section">
-      <div class="container">
+      <div class="container content-grid">
         <div class="content-card">
           <h2>Industrial sourcing, handled by operators</h2>
           <p>Our team combines equipment valuation, jobsite operations, and transport planning so buyers can make decisions quickly with complete technical context.</p>
           <p>Every listing includes serial information, current hours, operating weight, power details, and condition notes that can be validated during remote or in-person inspection.</p>
           <p>Whether you are scaling a fleet or replacing a critical machine, we prioritize transparency, uptime, and responsive post-sale coordination.</p>
         </div>
+        <aside class="content-card">
+          <h2>Our transaction standards</h2>
+          <ul class="check-list">
+            <li>Serial and ownership verification before listing</li>
+            <li>Technical walkaround video available on request</li>
+            <li>Pre-shipment condition confirmation workflow</li>
+            <li>Export and logistics documentation support</li>
+          </ul>
+        </aside>
       </div>
     </section>
   </main>
@@ -352,6 +407,12 @@ def render_contact(site: dict[str, Any], base_path: str) -> str:
           <p><strong>Phone:</strong> {escape(site['phone'])}</p>
           <p><strong>Address:</strong> {escape(site['address'])}</p>
           <p><strong>Hours:</strong> {escape(site['hours'])}</p>
+          <h3>What happens after you contact us</h3>
+          <ul class="check-list">
+            <li>Sales engineer response in under 24 hours</li>
+            <li>Specification and availability confirmation</li>
+            <li>Inspection options and commercial proposal</li>
+          </ul>
         </article>
         <article class="content-card">
           <h2>Send an enquiry</h2>
@@ -368,6 +429,7 @@ def render_contact(site: dict[str, Any], base_path: str) -> str:
             <div class="field"><label for="message">Message</label><textarea id="message" name="message" rows="5" required></textarea></div>
             <button class="btn btn-primary" type="submit">Create email draft</button>
           </form>
+          <p class="muted">For fastest routing, include target machine type, budget range, destination port/jobsite, and required delivery window.</p>
         </article>
       </div>
     </section>
@@ -466,6 +528,7 @@ def render_listing_page(
           <div class="gallery-thumbs">{image_html}</div>
         </article>
         <aside class="detail-panel panel">
+          <div class="status-line">Verified listing · Inspection packet available</div>
           <div class="price">{format_usd(listing['price_usd'])}</div>
           <ul class="spec-list">{specs_html}</ul>
           <h3>Highlights</h3>
@@ -479,6 +542,12 @@ def render_listing_page(
           <h2>Machine notes</h2>
           <p>{escape(listing['description'])}</p>
           <p class="muted">Added to inventory: {escape(listing['date_added'])}</p>
+          <h3>Documentation available on request</h3>
+          <ul class="check-list">
+            <li>Serial plate verification photos</li>
+            <li>Service interval history and notes</li>
+            <li>Cold-start and operation walkaround video</li>
+          </ul>
         </article>
         <article class="content-card">
           <h2>Enquire about this machine</h2>
@@ -551,6 +620,8 @@ def main() -> None:
     site = site_data["site"]
     hero = site_data["hero"]
     badges = site_data["trust_badges"]
+    reputation_stats = site_data.get("reputation_stats", [])
+    assurance_points = site_data.get("assurance_points", [])
     faqs = site_data["faqs"]
     categories = inventory_data["categories"]
     listings = inventory_data["listings"]
@@ -579,6 +650,8 @@ def main() -> None:
             listings=listings_sorted,
             testimonials=testimonials,
             badges=badges,
+            reputation_stats=reputation_stats,
+            assurance_points=assurance_points,
             faqs=faqs,
             listing_images=listing_images,
         ),

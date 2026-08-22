@@ -13,6 +13,38 @@
     "headline": "Built to move earth, steel, and schedules.",
     "subheadline": "From late-model excavators to high-capacity cranes, our fleet is curated for uptime, safety, and measurable output."
   },
+  "reputation_stats": [
+    {
+      "value": "18+",
+      "label": "Years in heavy equipment brokerage"
+    },
+    {
+      "value": "1,250",
+      "label": "Machines delivered globally"
+    },
+    {
+      "value": "94%",
+      "label": "Repeat buyer rate"
+    },
+    {
+      "value": "24h",
+      "label": "Guaranteed sales response SLA"
+    }
+  ],
+  "assurance_points": [
+    {
+      "title": "Verified ownership chain",
+      "description": "Each listing includes serial verification and title documentation checks before publication."
+    },
+    {
+      "title": "Inspection evidence pack",
+      "description": "Condition reports include hydraulics, drivetrain, undercarriage, and structural inspection checkpoints."
+    },
+    {
+      "title": "Commercial-grade contracts",
+      "description": "Clear purchase terms, export-ready invoicing, and optional third-party escrow coordination."
+    }
+  ],
   "trust_badges": [
     {
       "title": "200-Point Inspection",
