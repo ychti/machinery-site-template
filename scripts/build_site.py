@@ -16,6 +16,8 @@ ASSETS_SRC_DIR = ROOT / "src-assets"
 DOCS_DIR = ROOT / "docs"
 DOCS_ASSETS_DIR = DOCS_DIR / "assets"
 DOCS_IMAGES_DIR = DOCS_ASSETS_DIR / "images"
+LEGACY_ROOT_FILES = ["index.html", "about.html", "contact.html", ".nojekyll", "build-meta.json"]
+LEGACY_ROOT_DIRS = ["assets", "categories", "listings"]
 
 
 def load_json(path: Path) -> Any:
@@ -518,6 +520,29 @@ def clean_docs_dir() -> None:
     DOCS_DIR.mkdir(parents=True, exist_ok=True)
 
 
+def sync_legacy_root_output() -> None:
+    """Mirror generated site to repository root for legacy Pages `main /` mode."""
+    for rel in LEGACY_ROOT_FILES:
+        target = ROOT / rel
+        if target.exists():
+            target.unlink()
+
+    for rel in LEGACY_ROOT_DIRS:
+        target = ROOT / rel
+        if target.exists():
+            shutil.rmtree(target)
+
+    for rel in LEGACY_ROOT_FILES:
+        src = DOCS_DIR / rel
+        dst = ROOT / rel
+        shutil.copy2(src, dst)
+
+    for rel in LEGACY_ROOT_DIRS:
+        src = DOCS_DIR / rel
+        dst = ROOT / rel
+        shutil.copytree(src, dst)
+
+
 def main() -> None:
     site_data = load_json(CONTENT_DIR / "site.json")
     inventory_data = load_json(CONTENT_DIR / "inventory.json")
@@ -600,7 +625,8 @@ def main() -> None:
         DOCS_DIR / "build-meta.json",
         json.dumps({"generated_at": generated_at, "listing_count": len(listings)}, indent=2),
     )
-    print(f"Generated site into {DOCS_DIR} with {len(listings)} listings.")
+    sync_legacy_root_output()
+    print(f"Generated site into {DOCS_DIR} and mirrored legacy root output with {len(listings)} listings.")
 
 
 if __name__ == "__main__":

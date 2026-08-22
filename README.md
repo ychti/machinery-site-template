@@ -29,6 +29,10 @@ src-assets/
 .github/workflows/
   deploy-pages.yml
 docs/                  # generated output (commit this for Pages)
+assets/                # mirrored output for legacy Pages main/ mode
+categories/            # mirrored output for legacy Pages main/ mode
+listings/              # mirrored output for legacy Pages main/ mode
+index.html             # mirrored output for legacy Pages main/ mode
 ```
 
 ## Content handover contract
@@ -67,13 +71,14 @@ This command:
    - category pages (`docs/categories/*.html`)
    - listing detail pages (`docs/listings/*.html`)
 5. Writes `docs/.nojekyll` to avoid Jekyll processing issues
+6. Mirrors deploy pages (`index.html`, `about.html`, `contact.html`, `assets/`, `categories/`, `listings/`) to repository root for legacy GitHub Pages `main /` compatibility
 
 ## Update workflow (handover steps)
 
 1. Edit content in `content/*.json` (no HTML editing required for normal updates).
 2. Run `python3 scripts/build_site.py`.
 3. Review generated pages in `docs/`.
-4. Commit both content changes and regenerated `docs/`.
+4. Commit content changes and regenerated outputs (`docs/` plus mirrored root deploy files).
 5. Push branch and open/update PR.
 
 ## Front-end behavior included
@@ -93,6 +98,7 @@ Workflow file: `.github/workflows/deploy-pages.yml`
 - Triggers on push to `main` and manual dispatch
 - Rebuilds site with `python3 scripts/build_site.py`
 - Uploads `docs/` as Pages artifact and deploys
+- Build script also keeps a mirrored root deploy output for repositories still configured to legacy `main /` Pages mode
 
 ### Important: base path handling
 
