@@ -1,41 +1,55 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 760" role="img" aria-labelledby="title desc">
-  <title id="title">Heavy machinery yard illustration</title>
-  <desc id="desc">Daylight industrial yard with excavator and cranes.</desc>
+  <title id="title">Heavy machinery sales yard</title>
+  <desc id="desc">Professional construction equipment lot with cranes and excavator silhouettes.</desc>
   <defs>
     <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0%" stop-color="#d8ebfb" />
-      <stop offset="100%" stop-color="#f7fbff" />
+      <stop offset="0%" stop-color="#d2e1ee" />
+      <stop offset="100%" stop-color="#f0f5f9" />
     </linearGradient>
-    <linearGradient id="ground" x1="0" y1="0" x2="1" y2="0">
-      <stop offset="0%" stop-color="#d9e4ee" />
-      <stop offset="100%" stop-color="#c7d5e2" />
+    <linearGradient id="yard" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#c9d5df" />
+      <stop offset="100%" stop-color="#b8c6d2" />
+    </linearGradient>
+    <linearGradient id="machine" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#4b6074" />
+      <stop offset="100%" stop-color="#2f4253" />
     </linearGradient>
   </defs>
   <rect width="1280" height="760" fill="url(#sky)" />
-  <rect y="500" width="1280" height="260" fill="url(#ground)" />
-  <rect y="560" width="1280" height="6" fill="#f4b321" opacity="0.7" />
-  <g>
-    <rect x="120" y="300" width="220" height="140" rx="10" fill="#5f7489" stroke="#f4b321" stroke-width="4" />
-    <rect x="170" y="250" width="110" height="80" rx="8" fill="#f4b321" />
-    <circle cx="170" cy="462" r="34" fill="#36495b" stroke="#738ba3" stroke-width="8" />
-    <circle cx="300" cy="462" r="34" fill="#36495b" stroke="#738ba3" stroke-width="8" />
-    <rect x="316" y="275" width="170" height="24" rx="6" fill="#f4b321" />
-    <rect x="470" y="260" width="28" height="170" rx="8" fill="#7e94ab" />
-    <path d="M488 260 L565 210 L586 229 L506 283 Z" fill="#f4b321" />
+  <rect y="500" width="1280" height="260" fill="url(#yard)" />
+  <rect y="560" width="1280" height="8" fill="#efb100" opacity="0.75" />
+
+  <g opacity="0.18" fill="#fff">
+    <circle cx="150" cy="110" r="20" />
+    <circle cx="183" cy="100" r="14" />
+    <circle cx="208" cy="113" r="18" />
+    <circle cx="1010" cy="105" r="17" />
+    <circle cx="1036" cy="96" r="12" />
+    <circle cx="1058" cy="109" r="15" />
   </g>
+
+  <g opacity="0.95">
+    <rect x="90" y="320" width="280" height="140" rx="12" fill="url(#machine)" />
+    <rect x="150" y="250" width="124" height="80" rx="8" fill="#efb100" />
+    <rect x="350" y="278" width="180" height="24" rx="6" fill="#efb100" />
+    <rect x="518" y="260" width="30" height="170" rx="7" fill="#6f8498" />
+    <path d="M533 260 L640 205 L664 225 L548 286 Z" fill="#efb100" />
+    <circle cx="165" cy="472" r="38" fill="#2d3f4f" stroke="#70869d" stroke-width="10" />
+    <circle cx="315" cy="472" r="38" fill="#2d3f4f" stroke="#70869d" stroke-width="10" />
+  </g>
+
   <g opacity="0.9">
-    <rect x="740" y="180" width="26" height="340" fill="#6f869d" />
-    <rect x="890" y="220" width="24" height="300" fill="#6f869d" />
-    <rect x="710" y="170" width="260" height="20" fill="#f4b321" />
-    <line x1="840" y1="190" x2="840" y2="370" stroke="#f4b321" stroke-width="8" />
-    <rect x="820" y="370" width="40" height="20" fill="#f4b321" />
+    <rect x="760" y="188" width="26" height="332" fill="#647a8f" />
+    <rect x="916" y="220" width="24" height="300" fill="#647a8f" />
+    <rect x="732" y="176" width="250" height="20" fill="#efb100" />
+    <line x1="858" y1="196" x2="858" y2="372" stroke="#efb100" stroke-width="8" />
+    <rect x="838" y="372" width="40" height="20" fill="#efb100" />
   </g>
-  <g opacity="0.8" fill="#ffffff">
-    <circle cx="190" cy="120" r="22" />
-    <circle cx="220" cy="105" r="16" />
-    <circle cx="247" cy="122" r="20" />
-    <circle cx="1010" cy="110" r="18" />
-    <circle cx="1037" cy="98" r="12" />
-    <circle cx="1061" cy="112" r="16" />
+
+  <g opacity="0.35" fill="#5d7286">
+    <rect x="640" y="448" width="50" height="72" rx="6" />
+    <rect x="705" y="432" width="46" height="88" rx="6" />
+    <rect x="774" y="438" width="52" height="82" rx="6" />
+    <rect x="848" y="422" width="56" height="98" rx="6" />
   </g>
 </svg>

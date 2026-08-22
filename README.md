@@ -45,7 +45,6 @@ Global site metadata and section content:
 - credibility metrics (`reputation_stats`)
 - buyer protection pillars (`buyer_protection`)
 - secure payment workflow (`payment_safety_steps`)
-- fraud prevention rules (`fraud_prevention`)
 - confidence workflow steps (`confidence_steps`)
 - transaction assurance points (`assurance_points`)
 - trust badges
@@ -72,7 +71,6 @@ This command:
 3. Generates local placeholder SVG machine images per listing
 4. Renders:
    - `docs/index.html` (home)
-   - `docs/buyer-safety.html`
    - `docs/about.html`
    - `docs/contact.html`
    - category pages (`docs/categories/*.html`)
