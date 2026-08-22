@@ -1,0 +1,19 @@
+{
+  "testimonials": [
+    {
+      "name": "Marcus Hale",
+      "company": "Hale Earthworks LLC",
+      "quote": "Ironclad delivered an excavator exactly as spec'd. The inspection packet and startup video made approval from our project owner immediate."
+    },
+    {
+      "name": "Leila Romero",
+      "company": "Romero Aggregate Group",
+      "quote": "We sourced two loaders in one cycle. Their team handled logistics and had both units producing inside ten days."
+    },
+    {
+      "name": "Nikolai Jensen",
+      "company": "Northline Industrial Lift",
+      "quote": "Documentation quality is excellent. Serial records, maintenance notes, and condition photos all matched what we saw on arrival."
+    }
+  ]
+}

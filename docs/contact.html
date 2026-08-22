@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Contact | Ironclad Machinery Co.</title>
+  <meta name="description" content="Industrial-grade heavy machinery inventory with transparent specs, inspection-ready detail pages, and direct enquiry workflows." />
+  <link rel="stylesheet" href="/machinery-site-template/assets/styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="/machinery-site-template/">
+        <img src="/machinery-site-template/assets/logo.svg" alt="Ironclad Machinery Co. logo" />
+        <span>Ironclad Machinery Co.</span>
+      </a>
+      <nav class="main-nav" aria-label="Primary">
+        <a href="/machinery-site-template/">Home</a>
+        <a href="/machinery-site-template/about.html">About</a>
+        <a href="/machinery-site-template/contact.html" aria-current="page">Contact</a>
+      </nav>
+    </div>
+  </header>
+  
+  <main>
+    <section class="page-hero">
+      <div class="container">
+        <h1>Contact Sales Engineering</h1>
+        <p class="section-intro">Tell us your job profile and target spec. We will match inventory and delivery options.</p>
+      </div>
+    </section>
+    <section class="section">
+      <div class="container listing-layout">
+        <article class="content-card">
+          <h2>Office details</h2>
+          <p><strong>Email:</strong> <a href="mailto:sales@ironclad-machinery.example">sales@ironclad-machinery.example</a></p>
+          <p><strong>Phone:</strong> +1 (713) 555-0148</p>
+          <p><strong>Address:</strong> 2740 Foundry Beltway, Houston, TX 77021</p>
+          <p><strong>Hours:</strong> Mon-Fri 07:00-18:00 CST</p>
+        </article>
+        <article class="content-card">
+          <h2>Send an enquiry</h2>
+          <form class="enquiry-form js-mailto-form" data-mailto="sales@ironclad-machinery.example" data-subject-prefix="General Enquiry">
+            <div class="form-row">
+              <div class="field"><label for="name">Name</label><input id="name" name="name" required /></div>
+              <div class="field"><label for="company">Company</label><input id="company" name="company" /></div>
+            </div>
+            <div class="form-row">
+              <div class="field"><label for="email">Email</label><input id="email" name="email" type="email" required /></div>
+              <div class="field"><label for="phone">Phone</label><input id="phone" name="phone" /></div>
+            </div>
+            <div class="field"><label for="subject">Subject</label><input id="subject" name="subject" required /></div>
+            <div class="field"><label for="message">Message</label><textarea id="message" name="message" rows="5" required></textarea></div>
+            <button class="btn btn-primary" type="submit">Create email draft</button>
+          </form>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div>&copy; 2026 Ironclad Machinery Co.. All rights reserved.</div>
+      <div>+1 (713) 555-0148 · <a href="mailto:sales@ironclad-machinery.example">sales@ironclad-machinery.example</a></div>
+    </div>
+  </footer>
+  <script src="/machinery-site-template/assets/app.js" defer></script>
+</body>
+</html>

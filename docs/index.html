@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Home | Ironclad Machinery Co.</title>
+  <meta name="description" content="Industrial-grade heavy machinery inventory with transparent specs, inspection-ready detail pages, and direct enquiry workflows." />
+  <link rel="stylesheet" href="/machinery-site-template/assets/styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="/machinery-site-template/">
+        <img src="/machinery-site-template/assets/logo.svg" alt="Ironclad Machinery Co. logo" />
+        <span>Ironclad Machinery Co.</span>
+      </a>
+      <nav class="main-nav" aria-label="Primary">
+        <a href="/machinery-site-template/" aria-current="page">Home</a>
+        <a href="/machinery-site-template/about.html">About</a>
+        <a href="/machinery-site-template/contact.html">Contact</a>
+      </nav>
+    </div>
+  </header>
+  
+  <main>
+    <section class="hero">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <h1>Built to move earth, steel, and schedules.</h1>
+          <p>From late-model excavators to high-capacity cranes, our fleet is curated for uptime, safety, and measurable output.</p>
+          <div class="button-row">
+            <a class="btn btn-primary" href="#inventory">Browse inventory</a>
+            <a class="btn btn-secondary" href="/machinery-site-template/contact.html">Talk to sales</a>
+          </div>
+        </div>
+        <div class="hero-visual panel">
+          <img src="/machinery-site-template/assets/hero-yard.svg" alt="Industrial machinery yard illustration" />
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <h2>Machine Categories</h2>
+        <p class="section-intro">Structured inventory by application, capacity, and jobsite profile.</p>
+        <div class="category-grid"><a class="category-card" href="/machinery-site-template/categories/excavators.html">
+  <h3>Excavators</h3>
+  <p>Tracked excavation platforms for civil, quarry, and utility projects.</p>
+</a><a class="category-card" href="/machinery-site-template/categories/wheel-loaders.html">
+  <h3>Wheel Loaders</h3>
+  <p>High-production loaders optimized for aggregate and material handling.</p>
+</a><a class="category-card" href="/machinery-site-template/categories/cranes.html">
+  <h3>Cranes</h3>
+  <p>Mobile lifting systems with verified load chart documentation.</p>
+</a><a class="category-card" href="/machinery-site-template/categories/dozers.html">
+  <h3>Dozers</h3>
+  <p>Rugged crawler dozers for grading, push loading, and site preparation.</p>
+</a></div>
+      </div>
+    </section>
+
+    <section class="section" id="inventory">
+      <div class="container">
+        <h2>Current Inventory</h2>
+        <p class="section-intro">Search, filter, and sort available machinery in real time.</p>
+        <div class="filter-toolbar">
+          <div class="field">
+            <label for="listing-search">Search listings</label>
+            <input class="input" id="listing-search" type="search" placeholder="Model, serial, location..." />
+          </div>
+          <div class="field">
+            <label for="listing-category">Category</label>
+            <select id="listing-category">
+              <option value="all">All categories</option>
+              <option value="excavators">Excavators</option><option value="wheel-loaders">Wheel Loaders</option><option value="cranes">Cranes</option><option value="dozers">Dozers</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="listing-sort">Sort by</label>
+            <select id="listing-sort">
+              <option value="newest">Newest</option>
+              <option value="price-asc">Price: Low to high</option>
+              <option value="price-desc">Price: High to low</option>
+              <option value="hours-asc">Hours: Low to high</option>
+              <option value="hours-desc">Hours: High to low</option>
+            </select>
+          </div>
+        </div>
+        <div class="listing-grid" id="listing-grid"><article class="listing-card" data-listing-card data-title="bedrock bd8r crawler dozer" data-search="bedrock bd8r san antonio, tx bdr8r21k3021 8.8l diesel tier 4 final" data-category="dozers" data-price="287500" data-hours="2235" data-date="2026-08-12">
+  <a href="/machinery-site-template/listings/bedrock-bd8r-2021.html">
+    <img src="/machinery-site-template/assets/images/bedrock-bd8r-2021-1.svg" alt="Bedrock BD8R Crawler Dozer in yard" loading="lazy" />
+  </a>
+  <div class="listing-card-body">
+    <div class="meta-row"><span class="pill">Dozers</span><span class="pill">2021</span></div>
+    <h3><a href="/machinery-site-template/listings/bedrock-bd8r-2021.html">Bedrock BD8R Crawler Dozer</a></h3>
+    <p>San Antonio, TX</p>
+    <div class="meta-row">
+      <span>2,235 hours</span>
+      <span>271 hp</span>
+      <span>37,600 kg</span>
+    </div>
+    <div class="price">$287,500</div>
+  </div>
+</article><article class="listing-card" data-listing-card data-title="granitek gw580 wheel loader" data-search="granitek gw580 dallas, tx gtk58022h7784 9.0l turbo diesel tier 4 final" data-category="wheel-loaders" data-price="312000" data-hours="1760" data-date="2026-08-08">
+  <a href="/machinery-site-template/listings/granitek-gw580-2022.html">
+    <img src="/machinery-site-template/assets/images/granitek-gw580-2022-1.svg" alt="Granitek GW580 Wheel Loader in yard" loading="lazy" />
+  </a>
+  <div class="listing-card-body">
+    <div class="meta-row"><span class="pill">Wheel Loaders</span><span class="pill">2022</span></div>
+    <h3><a href="/machinery-site-template/listings/granitek-gw580-2022.html">Granitek GW580 Wheel Loader</a></h3>
+    <p>Dallas, TX</p>
+    <div class="meta-row">
+      <span>1,760 hours</span>
+      <span>310 hp</span>
+      <span>28,400 kg</span>
+    </div>
+    <div class="price">$312,000</div>
+  </div>
+</article><article class="listing-card" data-listing-card data-title="atlaslift at60 rough terrain crane" data-search="atlaslift at60 phoenix, az atlat6020f2202 8.3l diesel with eco idle" data-category="cranes" data-price="419000" data-hours="3490" data-date="2026-08-03">
+  <a href="/machinery-site-template/listings/atlaslift-at60-2020.html">
+    <img src="/machinery-site-template/assets/images/atlaslift-at60-2020-1.svg" alt="AtlasLift AT60 Rough Terrain Crane in yard" loading="lazy" />
+  </a>
+  <div class="listing-card-body">
+    <div class="meta-row"><span class="pill">Cranes</span><span class="pill">2020</span></div>
+    <h3><a href="/machinery-site-template/listings/atlaslift-at60-2020.html">AtlasLift AT60 Rough Terrain Crane</a></h3>
+    <p>Phoenix, AZ</p>
+    <div class="meta-row">
+      <span>3,490 hours</span>
+      <span>260 hp</span>
+      <span>40,200 kg</span>
+    </div>
+    <div class="price">$419,000</div>
+  </div>
+</article><article class="listing-card" data-listing-card data-title="volterra vx320lc crawler excavator" data-search="volterra vx320lc houston, tx vtx320lcm21a0447 6.7l turbo diesel tier 4 final" data-category="excavators" data-price="238000" data-hours="2845" data-date="2026-07-30">
+  <a href="/machinery-site-template/listings/volterra-vx320lc-2021.html">
+    <img src="/machinery-site-template/assets/images/volterra-vx320lc-2021-1.svg" alt="Volterra VX320LC Crawler Excavator in yard" loading="lazy" />
+  </a>
+  <div class="listing-card-body">
+    <div class="meta-row"><span class="pill">Excavators</span><span class="pill">2021</span></div>
+    <h3><a href="/machinery-site-template/listings/volterra-vx320lc-2021.html">Volterra VX320LC Crawler Excavator</a></h3>
+    <p>Houston, TX</p>
+    <div class="meta-row">
+      <span>2,845 hours</span>
+      <span>246 hp</span>
+      <span>33,700 kg</span>
+    </div>
+    <div class="price">$238,000</div>
+  </div>
+</article><article class="listing-card" data-listing-card data-title="stratos sx245n excavator" data-search="stratos sx245n baton rouge, la sts245n19d1291 5.2l turbo diesel" data-category="excavators" data-price="167500" data-hours="5120" data-date="2026-07-10">
+  <a href="/machinery-site-template/listings/stratos-sx245n-2019.html">
+    <img src="/machinery-site-template/assets/images/stratos-sx245n-2019-1.svg" alt="Stratos SX245N Excavator in yard" loading="lazy" />
+  </a>
+  <div class="listing-card-body">
+    <div class="meta-row"><span class="pill">Excavators</span><span class="pill">2019</span></div>
+    <h3><a href="/machinery-site-template/listings/stratos-sx245n-2019.html">Stratos SX245N Excavator</a></h3>
+    <p>Baton Rouge, LA</p>
+    <div class="meta-row">
+      <span>5,120 hours</span>
+      <span>188 hp</span>
+      <span>25,550 kg</span>
+    </div>
+    <div class="price">$167,500</div>
+  </div>
+</article><article class="listing-card" data-listing-card data-title="northforge nl430 wheel loader" data-search="northforge nl430 tulsa, ok nfg43018c0914 7.2l diesel" data-category="wheel-loaders" data-price="129900" data-hours="6890" data-date="2026-06-25">
+  <a href="/machinery-site-template/listings/northforge-nl430-2018.html">
+    <img src="/machinery-site-template/assets/images/northforge-nl430-2018-1.svg" alt="Northforge NL430 Wheel Loader in yard" loading="lazy" />
+  </a>
+  <div class="listing-card-body">
+    <div class="meta-row"><span class="pill">Wheel Loaders</span><span class="pill">2018</span></div>
+    <h3><a href="/machinery-site-template/listings/northforge-nl430-2018.html">Northforge NL430 Wheel Loader</a></h3>
+    <p>Tulsa, OK</p>
+    <div class="meta-row">
+      <span>6,890 hours</span>
+      <span>228 hp</span>
+      <span>19,850 kg</span>
+    </div>
+    <div class="price">$129,900</div>
+  </div>
+</article><article class="listing-card" data-listing-card data-title="towermax tm45 all terrain crane" data-search="towermax tm45 savannah, ga tmx45at17j1156 7.8l diesel dual-mode" data-category="cranes" data-price="265000" data-hours="7425" data-date="2026-05-19">
+  <a href="/machinery-site-template/listings/towermax-tm45-2017.html">
+    <img src="/machinery-site-template/assets/images/towermax-tm45-2017-1.svg" alt="TowerMax TM45 All Terrain Crane in yard" loading="lazy" />
+  </a>
+  <div class="listing-card-body">
+    <div class="meta-row"><span class="pill">Cranes</span><span class="pill">2017</span></div>
+    <h3><a href="/machinery-site-template/listings/towermax-tm45-2017.html">TowerMax TM45 All Terrain Crane</a></h3>
+    <p>Savannah, GA</p>
+    <div class="meta-row">
+      <span>7,425 hours</span>
+      <span>238 hp</span>
+      <span>35,600 kg</span>
+    </div>
+    <div class="price">$265,000</div>
+  </div>
+</article><article class="listing-card" data-listing-card data-title="ironpeak ip6l dozer" data-search="ironpeak ip6l mobile, al ipk6l16m0603 6.1l diesel" data-category="dozers" data-price="114000" data-hours="8610" data-date="2026-04-28">
+  <a href="/machinery-site-template/listings/ironpeak-ip6l-2016.html">
+    <img src="/machinery-site-template/assets/images/ironpeak-ip6l-2016-1.svg" alt="IronPeak IP6L Dozer in yard" loading="lazy" />
+  </a>
+  <div class="listing-card-body">
+    <div class="meta-row"><span class="pill">Dozers</span><span class="pill">2016</span></div>
+    <h3><a href="/machinery-site-template/listings/ironpeak-ip6l-2016.html">IronPeak IP6L Dozer</a></h3>
+    <p>Mobile, AL</p>
+    <div class="meta-row">
+      <span>8,610 hours</span>
+      <span>165 hp</span>
+      <span>19,600 kg</span>
+    </div>
+    <div class="price">$114,000</div>
+  </div>
+</article></div>
+        <p class="empty-state" id="listing-empty" hidden>No listings match your filters right now.</p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <h2>Why contractors buy from us</h2>
+        <div class="badge-grid"><article class="badge panel"><h3>200-Point Inspection</h3><p>Every machine receives documented mechanical, structural, and hydraulic checks before listing.</p></article><article class="badge panel"><h3>Export &amp; Logistics Ready</h3><p>Containerized paperwork and freight coordination support across North America and global ports.</p></article><article class="badge panel"><h3>24-Hour Response SLA</h3><p>Sales engineering team replies to all enquiries within one business day with detailed next steps.</p></article></div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <h2>Field Testimonials</h2>
+        <div class="testimonial-grid"><article class="quote"><p>"Ironclad delivered an excavator exactly as spec&#x27;d. The inspection packet and startup video made approval from our project owner immediate."</p><strong>Marcus Hale</strong><span class="muted">Hale Earthworks LLC</span></article><article class="quote"><p>"We sourced two loaders in one cycle. Their team handled logistics and had both units producing inside ten days."</p><strong>Leila Romero</strong><span class="muted">Romero Aggregate Group</span></article><article class="quote"><p>"Documentation quality is excellent. Serial records, maintenance notes, and condition photos all matched what we saw on arrival."</p><strong>Nikolai Jensen</strong><span class="muted">Northline Industrial Lift</span></article></div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <h2>FAQs</h2>
+        <div class="faq-grid"><article class="faq-item"><h3>Can I reserve a unit pending financing approval?</h3><p>Yes. We can place a short hold once buyer information is verified and financing intent is documented.</p></article><article class="faq-item"><h3>Do listings include service history?</h3><p>Each detail page includes serial, hours, condition notes, and available maintenance records for due diligence.</p></article><article class="faq-item"><h3>Can machines be inspected on video?</h3><p>Absolutely. We offer live walkarounds, cold starts, and operation demos through scheduled video sessions.</p></article><article class="faq-item"><h3>How is shipping handled?</h3><p>Our logistics team can quote transport, permits, and delivery timing based on destination and machine dimensions.</p></article></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div>&copy; 2026 Ironclad Machinery Co.. All rights reserved.</div>
+      <div>+1 (713) 555-0148 · <a href="mailto:sales@ironclad-machinery.example">sales@ironclad-machinery.example</a></div>
+    </div>
+  </footer>
+  <script src="/machinery-site-template/assets/app.js" defer></script>
+</body>
+</html>
