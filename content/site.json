@@ -1,34 +1,94 @@
 {
   "site": {
     "name": "Ironclad Machinery Co.",
-    "tagline": "Premium heavy equipment ready for hard jobs.",
+    "tagline": "Transparent machinery sourcing for serious contractors.",
     "base_path": "/machinery-site-template",
-    "description": "Industrial-grade heavy machinery inventory with transparent specs, inspection-ready detail pages, and direct enquiry workflows.",
+    "description": "Industrial-grade heavy machinery marketplace focused on verifiable specs, clear documentation, and low-risk transactions.",
     "primary_email": "sales@ironclad-machinery.example",
     "phone": "+1 (713) 555-0148",
     "address": "2740 Foundry Beltway, Houston, TX 77021",
     "hours": "Mon-Fri 07:00-18:00 CST"
   },
   "hero": {
-    "headline": "Built to move earth, steel, and schedules.",
-    "subheadline": "From late-model excavators to high-capacity cranes, our fleet is curated for uptime, safety, and measurable output."
+    "headline": "Buy heavy equipment with confidence, not guesswork.",
+    "subheadline": "Every listing is built around documented condition, serial verification, and practical support from first enquiry to final delivery."
   },
   "reputation_stats": [
     {
       "value": "18+",
-      "label": "Years in heavy equipment brokerage"
+      "label": "Years serving contractors and fleet teams"
     },
     {
       "value": "1,250",
-      "label": "Machines delivered globally"
+      "label": "Machines sold with documented handover"
     },
     {
       "value": "94%",
-      "label": "Repeat buyer rate"
+      "label": "Repeat and referral purchase volume"
     },
     {
       "value": "24h",
-      "label": "Guaranteed sales response SLA"
+      "label": "Response time for qualified enquiries"
+    }
+  ],
+  "buyer_protection": [
+    {
+      "title": "Verified Seller & Asset Identity",
+      "description": "We validate seller authority and machine serial data before a listing is made available to buyers."
+    },
+    {
+      "title": "Inspection Before Funds Release",
+      "description": "Buyers can appoint third-party inspectors and complete technical verification before final payment release."
+    },
+    {
+      "title": "Signed Commercial Documents",
+      "description": "Invoices, purchase terms, and logistics scope are provided in writing with accountable sign-off contacts."
+    },
+    {
+      "title": "Escrow-Compatible Workflows",
+      "description": "For larger purchases, we support buyer-approved escrow workflows and milestone-based payment structures."
+    }
+  ],
+  "payment_safety_steps": [
+    {
+      "title": "Identity confirmation call",
+      "description": "Buyer and sales engineer confirm legal entity details, machine reference, and authorized contacts."
+    },
+    {
+      "title": "Written quote and terms",
+      "description": "A documented quote package is issued with machine ID, condition scope, exclusions, and payment structure."
+    },
+    {
+      "title": "Verification and approval",
+      "description": "Inspection evidence is reviewed and signed off before transfer instructions are executed."
+    },
+    {
+      "title": "Controlled payment release",
+      "description": "Funds move only through approved channels tied to signed documents and named recipients."
+    }
+  ],
+  "fraud_prevention": [
+    "Never send payment based on chat-only instructions.",
+    "Always verify bank details through a confirmed voice call with your assigned representative.",
+    "Require machine ID, serial, and signed invoice alignment before any transfer.",
+    "Escalate any last-minute account-change request as a fraud risk event."
+  ],
+  "confidence_steps": [
+    {
+      "title": "Requirement briefing",
+      "description": "We align on machine class, budget, delivery location, and timeline before recommending units."
+    },
+    {
+      "title": "Evidence review",
+      "description": "You receive photos, operating hours, serial details, and condition notes to validate fit."
+    },
+    {
+      "title": "Commercial confirmation",
+      "description": "Clear pricing, purchase terms, and optional escrow routing are prepared for sign-off."
+    },
+    {
+      "title": "Delivery handover",
+      "description": "Logistics and final documentation are coordinated through to yard pickup or site delivery."
     }
   ],
   "assurance_points": [
@@ -51,12 +111,12 @@
       "description": "Every machine receives documented mechanical, structural, and hydraulic checks before listing."
     },
     {
-      "title": "Export & Logistics Ready",
-      "description": "Containerized paperwork and freight coordination support across North America and global ports."
+      "title": "Independent Inspection Friendly",
+      "description": "Buyers may nominate third-party inspectors, and we provide the access and records needed for verification."
     },
     {
-      "title": "24-Hour Response SLA",
-      "description": "Sales engineering team replies to all enquiries within one business day with detailed next steps."
+      "title": "Clear Commercial Documentation",
+      "description": "Quotes, terms, serial records, and logistics details are prepared in writing before payment commitments."
     }
   ],
   "faqs": [
@@ -75,6 +135,10 @@
     {
       "question": "How is shipping handled?",
       "answer": "Our logistics team can quote transport, permits, and delivery timing based on destination and machine dimensions."
+    },
+    {
+      "question": "How do I know payment instructions are legitimate?",
+      "answer": "We provide payment instructions only in signed commercial documentation and ask buyers to verify details by direct phone confirmation."
     }
   ]
 }

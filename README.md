@@ -10,7 +10,7 @@ Premium static heavy-machinery website template designed for GitHub Pages deploy
 - Shared front-end assets in `src-assets/`
 - GitHub Pages deployment workflow in `.github/workflows/deploy-pages.yml`
 
-The design language is intentionally industrial and premium: dark steel palette, safety yellow accents, strong headings, technical listing cards, and responsive layout behavior.
+The design language is intentionally industrial and premium: clean steel-blue palette, controlled safety-yellow accents, strong headings, technical listing cards, and responsive layout behavior.
 
 ## Directory structure
 
@@ -43,6 +43,10 @@ Global site metadata and section content:
 - base path (`site.base_path`) for GitHub Pages project sites
 - hero copy
 - credibility metrics (`reputation_stats`)
+- buyer protection pillars (`buyer_protection`)
+- secure payment workflow (`payment_safety_steps`)
+- fraud prevention rules (`fraud_prevention`)
+- confidence workflow steps (`confidence_steps`)
 - transaction assurance points (`assurance_points`)
 - trust badges
 - FAQs
@@ -68,6 +72,7 @@ This command:
 3. Generates local placeholder SVG machine images per listing
 4. Renders:
    - `docs/index.html` (home)
+   - `docs/buyer-safety.html`
    - `docs/about.html`
    - `docs/contact.html`
    - category pages (`docs/categories/*.html`)
@@ -90,6 +95,7 @@ This command:
   - newest
   - price
   - hours
+- Dedicated buyer safety page for transaction and payment trust controls
 - Listing detail image gallery controls (prev/next + thumbnails)
 - Mailto-based enquiry forms (no backend dependency)
 
