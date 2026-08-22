@@ -16,7 +16,7 @@ ASSETS_SRC_DIR = ROOT / "src-assets"
 DOCS_DIR = ROOT / "docs"
 DOCS_ASSETS_DIR = DOCS_DIR / "assets"
 DOCS_IMAGES_DIR = DOCS_ASSETS_DIR / "images"
-LEGACY_ROOT_FILES = ["index.html", "about.html", "contact.html", ".nojekyll", "build-meta.json"]
+LEGACY_ROOT_FILES = ["index.html", "about.html", "contact.html", "buyer-safety.html", ".nojekyll", "build-meta.json"]
 LEGACY_ROOT_DIRS = ["assets", "categories", "listings"]
 
 
@@ -140,6 +140,7 @@ def render_layout(
     <div class="container utility-inner">
       <div class="utility-list">
         <span>Verified listings with document-ready handover</span>
+        <span>Secure payment protocol for low and high ticket purchases</span>
         <span>Direct line: {phone}</span>
         <span>{hours}</span>
         <span>{location}</span>
@@ -154,6 +155,7 @@ def render_layout(
       </a>
       <nav class="main-nav" aria-label="Primary">
         {nav_link(base_path, 'index.html', 'Home', 'home', current_nav)}
+        {nav_link(base_path, 'buyer-safety.html', 'Buyer Safety', 'safety', current_nav)}
         {nav_link(base_path, 'about.html', 'About', 'about', current_nav)}
         {nav_link(base_path, 'contact.html', 'Contact', 'contact', current_nav)}
       </nav>
@@ -163,8 +165,8 @@ def render_layout(
   {body}
   <footer class="site-footer">
     <div class="container footer-grid">
-      <div>&copy; {year} {site_name}. All rights reserved.</div>
-      <div>{escape(site['phone'])} · <a href="mailto:{escape(site['primary_email'])}">{escape(site['primary_email'])}</a></div>
+      <div>&copy; {year} {site_name} · All rights reserved.</div>
+      <div>Buyer safety protocol active · {escape(site['phone'])} · <a href="mailto:{escape(site['primary_email'])}">{escape(site['primary_email'])}</a></div>
     </div>
   </footer>
   <script src="{escape(page_url(base_path, 'assets/app.js'))}" defer></script>
@@ -217,6 +219,9 @@ def render_home(
     testimonials: list[dict[str, Any]],
     badges: list[dict[str, Any]],
     reputation_stats: list[dict[str, Any]],
+    buyer_protection: list[dict[str, Any]],
+    payment_safety_steps: list[dict[str, Any]],
+    fraud_prevention: list[str],
     confidence_steps: list[dict[str, Any]],
     assurance_points: list[dict[str, Any]],
     faqs: list[dict[str, Any]],
@@ -244,6 +249,15 @@ def render_home(
         f"""<article class="kpi-card"><strong>{escape(item['value'])}</strong><span>{escape(item['label'])}</span></article>"""
         for item in reputation_stats
     )
+    buyer_protection_html = "".join(
+        f"""<article class="signal-card"><h3>{escape(item['title'])}</h3><p>{escape(item['description'])}</p></article>"""
+        for item in buyer_protection
+    )
+    payment_steps_html = "".join(
+        f"""<article class="process-step"><span class="step-index">{idx + 1}</span><h3>{escape(item['title'])}</h3><p>{escape(item['description'])}</p></article>"""
+        for idx, item in enumerate(payment_safety_steps)
+    )
+    fraud_prevention_html = "".join(f"<li>{escape(item)}</li>" for item in fraud_prevention)
     assurance_html = "".join(
         f"""<article class="signal-card"><h3>{escape(item['title'])}</h3><p>{escape(item['description'])}</p></article>"""
         for item in assurance_points
@@ -286,6 +300,14 @@ def render_home(
     <section class="section section-tight">
       <div class="container">
         <div class="kpi-grid">{stats_html}</div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <h2>Buyer Protection Framework</h2>
+        <p class="section-intro">The same risk controls apply to every deal, from lower-cost units to high-value fleet acquisitions.</p>
+        <div class="signal-grid">{buyer_protection_html}</div>
       </div>
     </section>
 
@@ -346,9 +368,27 @@ def render_home(
 
     <section class="section">
       <div class="container">
+        <h2>Safe Payment Protocol</h2>
+        <p class="section-intro">Payment is treated as a controlled workflow, not a last-minute email exchange.</p>
+        <div class="process-grid">{payment_steps_html}</div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
         <h2>Transaction Assurance</h2>
         <p class="section-intro">Every purchase cycle is structured around documentation, inspections, and commercial clarity.</p>
         <div class="signal-grid">{assurance_html}</div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="alert-card">
+          <h2>Fraud Prevention Rules for Buyers</h2>
+          <ul class="check-list">{fraud_prevention_html}</ul>
+          <p class="muted">If any instruction conflicts with signed documentation, pause and verify by direct call before proceeding.</p>
+        </div>
       </div>
     </section>
 
@@ -385,7 +425,7 @@ def render_about(site: dict[str, Any], base_path: str) -> str:
           <h2>Industrial sourcing, handled by operators</h2>
           <p>Our team combines equipment valuation, jobsite operations, and transport planning so buyers can make decisions quickly with complete technical context.</p>
           <p>Every listing includes serial information, current hours, operating weight, power details, and condition notes that can be validated during remote or in-person inspection.</p>
-          <p>Whether you are scaling a fleet or replacing a critical machine, we focus on clarity over hype: verifiable data, responsive communication, and predictable delivery support.</p>
+          <p>Whether you are purchasing a lower-ticket support machine or a high-value production asset, we focus on clarity over hype: verifiable data, responsive communication, and predictable delivery support.</p>
         </div>
         <aside class="content-card">
           <h2>Our transaction standards</h2>
@@ -427,6 +467,11 @@ def render_contact(site: dict[str, Any], base_path: str) -> str:
             <li>Inspection options and commercial proposal</li>
             <li>Documented next-step timeline with accountability owner</li>
           </ul>
+          <div class="alert-card" style="margin-top: 0.9rem;">
+            <h3>Payment safety notice</h3>
+            <p>We never request payment through chat-only channels. Always verify recipient details against signed documents and by phone before transferring funds.</p>
+            <a class="btn btn-secondary" href="{escape(page_url(base_path, 'buyer-safety.html'))}">View full buyer safety protocol</a>
+          </div>
         </article>
         <article class="content-card">
           <h2>Send an enquiry</h2>
@@ -450,6 +495,78 @@ def render_contact(site: dict[str, Any], base_path: str) -> str:
   </main>
 """
     return render_layout(site=site, base_path=base_path, page_title="Contact", current_nav="contact", body=body)
+
+
+def render_buyer_safety(
+    *,
+    site: dict[str, Any],
+    base_path: str,
+    buyer_protection: list[dict[str, Any]],
+    payment_safety_steps: list[dict[str, Any]],
+    fraud_prevention: list[str],
+) -> str:
+    protection_html = "".join(
+        f"""<article class="signal-card"><h3>{escape(item['title'])}</h3><p>{escape(item['description'])}</p></article>"""
+        for item in buyer_protection
+    )
+    payment_html = "".join(
+        f"""<article class="process-step"><span class="step-index">{idx + 1}</span><h3>{escape(item['title'])}</h3><p>{escape(item['description'])}</p></article>"""
+        for idx, item in enumerate(payment_safety_steps)
+    )
+    fraud_html = "".join(f"<li>{escape(item)}</li>" for item in fraud_prevention)
+    body = f"""
+  <main>
+    <section class="page-hero">
+      <div class="container">
+        <h1>Buyer Safety Protocol</h1>
+        <p class="section-intro">A trust-first transaction framework for both low-ticket and high-ticket machinery purchases.</p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <h2>Protection Controls</h2>
+        <div class="signal-grid">{protection_html}</div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <h2>Secure Payment Sequence</h2>
+        <p class="section-intro">Use this sequence before any payment instruction is executed.</p>
+        <div class="process-grid">{payment_html}</div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container content-grid">
+        <article class="content-card">
+          <h2>Buyer Verification Checklist</h2>
+          <ul class="check-list">
+            <li>Match listing title, ID, and serial across all documents</li>
+            <li>Confirm seller and recipient account details by direct phone call</li>
+            <li>Complete inspection review and written approval before release</li>
+            <li>Keep signed quote, invoice, and logistics scope in one audit trail</li>
+          </ul>
+        </article>
+        <article class="alert-card">
+          <h2>Fraud Prevention Rules</h2>
+          <ul class="check-list">{fraud_html}</ul>
+          <p class="muted">If anything changes late in the process, pause and re-verify using known contacts.</p>
+          <p><strong>Verification line:</strong> {escape(site['phone'])}</p>
+          <p><strong>Escalation:</strong> <a href="mailto:{escape(site['primary_email'])}?subject={escape('Urgent Verification Request')}">{escape(site['primary_email'])}</a></p>
+        </article>
+      </div>
+    </section>
+  </main>
+"""
+    return render_layout(
+        site=site,
+        base_path=base_path,
+        page_title="Buyer Safety",
+        current_nav="safety",
+        body=body,
+    )
 
 
 def render_category_page(
@@ -544,6 +661,7 @@ def render_listing_page(
         <aside class="detail-panel panel">
           <div class="status-line">Verified listing · Inspection packet available</div>
           <div class="price">{format_usd(listing['price_usd'])}</div>
+          <p class="muted" style="margin: 0.2rem 0 0.7rem;">Safe-payment protocol and document verification available before funds release.</p>
           <ul class="spec-list">{specs_html}</ul>
           <h3>Highlights</h3>
           <ul>{highlights_html}</ul>
@@ -561,6 +679,7 @@ def render_listing_page(
             <li>Serial plate verification photos</li>
             <li>Service interval history and notes</li>
             <li>Cold-start and operation walkaround video</li>
+            <li>Signed commercial terms and payment controls</li>
           </ul>
         </article>
         <article class="content-card">
@@ -635,6 +754,9 @@ def main() -> None:
     hero = site_data["hero"]
     badges = site_data["trust_badges"]
     reputation_stats = site_data.get("reputation_stats", [])
+    buyer_protection = site_data.get("buyer_protection", [])
+    payment_safety_steps = site_data.get("payment_safety_steps", [])
+    fraud_prevention = site_data.get("fraud_prevention", [])
     confidence_steps = site_data.get("confidence_steps", [])
     assurance_points = site_data.get("assurance_points", [])
     faqs = site_data["faqs"]
@@ -666,10 +788,23 @@ def main() -> None:
             testimonials=testimonials,
             badges=badges,
             reputation_stats=reputation_stats,
+            buyer_protection=buyer_protection,
+            payment_safety_steps=payment_safety_steps,
+            fraud_prevention=fraud_prevention,
             confidence_steps=confidence_steps,
             assurance_points=assurance_points,
             faqs=faqs,
             listing_images=listing_images,
+        ),
+    )
+    write_text(
+        DOCS_DIR / "buyer-safety.html",
+        render_buyer_safety(
+            site=site,
+            base_path=base_path,
+            buyer_protection=buyer_protection,
+            payment_safety_steps=payment_safety_steps,
+            fraud_prevention=fraud_prevention,
         ),
     )
     write_text(DOCS_DIR / "about.html", render_about(site, base_path))

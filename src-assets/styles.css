@@ -79,6 +79,11 @@ a {
   font-size: 0.82rem;
 }
 
+.utility-list span:first-child {
+  color: #2f628f;
+  font-weight: 650;
+}
+
 .utility-link {
   color: var(--brand-2);
   font-weight: 650;
@@ -502,6 +507,24 @@ textarea:focus {
 .signal-card p {
   margin: 0.5rem 0 0;
   color: var(--text-soft);
+}
+
+.alert-card {
+  border: 1px solid #f1d58c;
+  border-radius: var(--radius);
+  background: linear-gradient(180deg, #fffaf0 0%, #fff4d9 100%);
+  box-shadow: var(--shadow-soft);
+  padding: 1rem;
+}
+
+.alert-card h2,
+.alert-card h3 {
+  margin: 0;
+  color: #71500c;
+}
+
+.alert-card p {
+  color: #5f5130;
 }
 
 .process-step {
